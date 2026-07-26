@@ -1,0 +1,29 @@
+name: Scheduled Lead Scraping Job
+
+on:
+  schedule:
+    # Runs every Monday at 6:00 AM IST (00:30 UTC)
+    - cron: '30 0 * * 1'
+  workflow_dispatch:
+
+jobs:
+  scrape-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: pnpm install --no-frozen-lockfile || npm ci
+
+      - name: Run Crawler Pipeline Script
+        env:
+          GITHUB_PAT: ${{ secrets.GITHUB_PAT }}
+          REPO_OWNER: ${{ secrets.REPO_OWNER }}
+          REPO_NAME: ${{ secrets.REPO_NAME }}
+        run: node scripts/run-pipeline.js

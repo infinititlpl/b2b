@@ -1,0 +1,43 @@
+{
+  "settings": {
+    "globalEximOnly": true,
+    "maxTurnoverCapINR": 250000000
+  },
+  "regions": [
+    {
+      "id": "all",
+      "name": "Overall Maharashtra",
+      "enabled": true
+    },
+    {
+      "id": "taloja",
+      "name": "MIDC Taloja",
+      "enabled": true
+    },
+    {
+      "id": "navi_mumbai",
+      "name": "Navi Mumbai (TTC/Rabale/Mahape)",
+      "enabled": true
+    },
+    {
+      "id": "mmr_other",
+      "name": "Other MIDCs (Dombivli/Thane/Ambernath)",
+      "enabled": true
+    },
+    {
+      "id": "pune",
+      "name": "Pune Cluster (Kurkumbh/Chakan)",
+      "enabled": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "custom_1785074198763",
+      "name": "cmsportal.midcindia.org Directory",
+      "regionId": "navi_mumbai",
+      "url": "https://cmsportal.midcindia.org/default.aspx",
+      "enabled": true,
+      "parserType": "cheerio_table"
+    }
+  ]
+}
